@@ -1,4 +1,4 @@
-# clicket 1.0.1
+# clicket 1.0.2
 
 	https://github.com/pbies/clicket
 
