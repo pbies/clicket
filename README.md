@@ -6,19 +6,14 @@ Changed startup to system tray, no window on screen at startup.
 
 Used Claude AI to fix some bugs.
 
-You need Python 3 and Visual Studio (Community works).
+Requirements: Node.js (LTS or newer). No Python / Visual Studio needed: the global mouse hook
+(uiohook-napi) ships prebuilt N-API binaries.
 
-Install nvm-setup.exe from https://github.com/coreybutler/nvm-windows/releases
-
-Run in pwsh (use your version numbers):
+Run in pwsh:
 ```
-nvm install latest
-nvm use 26.7.0
-npm install -g npm@12.0.2
-
-npm install --save-dev @electron/rebuild --ignore-scripts
-npx electron-rebuild -f -w global-mouse-events
-npm run build-installer
+npm install
+npm start                 # dev build + run
+npm run build-installer   # production build + installer/portable in "dist"
 ```
 and run then the installer from "dist" folder.
 

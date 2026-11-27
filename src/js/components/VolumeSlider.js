@@ -1,17 +1,21 @@
-import React from "react";
-import { useEffect, useState } from "react";
+import React from 'react';
 
-const VolumeSlider = () => {
-
-  useEffect(()=>{
-    document.getElementById('volume').value = 80.0;
-  },[])
+const VolumeSlider = ({ volume = 80, onChange }) => {
   return (
     <>
       <h1 id="volumeLabel">volume</h1>
-      <input type="range" className="custom-range" min="0" max="100" step="5" id="volume"/>
-
+      <input
+        type="range"
+        className="custom-range"
+        min="0"
+        max="100"
+        step="5"
+        id="volume"
+        value={volume}
+        onChange={(e) => onChange && onChange(Number(e.target.value))}
+      />
     </>
   );
 };
+
 export default VolumeSlider;

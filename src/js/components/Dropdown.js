@@ -1,26 +1,23 @@
-import React from "react";
-import { useEffect, useState } from "react";
+import React from 'react';
 
-const Dropdown = () => {
-  useEffect(() => {
-    api.send('getFiles');
-      api.recieve('gotFiles', (e,message)=>{
-        const select = document.getElementById('clickSounds');
-        e.forEach((val)=>{
-          var option = document.createElement("option")
-          option.setAttribute("value", val);
-          option.innerHTML = val;
-          select.appendChild(option);
-        })
-    })
-  }, []);
-
-
+const Dropdown = ({ options = [], selected = '', onChange }) => {
   return (
-    <>
-      <select name="clickSounds" id="clickSounds">
-      </select>
-    </>
+    <select
+      name="clickSounds"
+      id="clickSounds"
+      value={selected}
+      onChange={(e) => onChange && onChange(e.target.value)}
+    >
+      {options.length === 0 ? (
+        <option value="">No sound presets found</option>
+      ) : (
+        options.map((val) => (
+          <option key={val} value={val}>
+            {val}
+          </option>
+        ))
+      )}
+    </select>
   );
 };
 
